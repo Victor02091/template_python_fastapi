@@ -7,6 +7,9 @@ on:
   schedule:
     - cron: '0 0 1 * *'
 
+permissions:
+  contents: read
+
 jobs:
   test-generation-and-build:
     name: Generate and Test Project (${{ matrix.mode }})
@@ -80,3 +83,16 @@ jobs:
         if: failure()
         working-directory: generated-project-${{ matrix.mode }}
         run: docker compose logs
+
+  release-please:
+    name: Release Please
+    needs: test-generation-and-build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+
+    steps:
+      - uses: googleapis/release-please-action@v5
