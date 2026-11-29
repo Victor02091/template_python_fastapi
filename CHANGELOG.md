@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.3](https://github.com/Victor02091/template_python_fastapi/compare/v0.3.2...v0.3.3) (2026-11-29)
+
+
+### Bug Fixes
+
+* verify release-please workflow ([f7851b4](https://github.com/Victor02091/template_python_fastapi/commit/f7851b44e11f0f42c83f3e4c5b57fef2b84763d5))
+
 ## 0.3.2 (2026-11-01)
 
 
