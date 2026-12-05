@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.4.0](https://github.com/Victor02091/template_python_fastapi/compare/v0.3.3...v0.4.0) (2026-12-05)
+
+
+### Features
+
+* auto inject app version and description in fastapi to avoid duplicated information ([b5daffc](https://github.com/Victor02091/template_python_fastapi/commit/b5daffc30b7c7489aad75c65751c9f9853dace99))
+
+
+### Bug Fixes
+
+* remove default db values to catch missing config bugs early ([3df34f2](https://github.com/Victor02091/template_python_fastapi/commit/3df34f2a20c66a012e53d7d95064228bf8466fd7))
+* remove useless python setup in CI ([40d4e52](https://github.com/Victor02091/template_python_fastapi/commit/40d4e525b149eb7b670e28e30eb26f8c69a07c78))
+
 ## [0.3.3](https://github.com/Victor02091/template_python_fastapi/compare/v0.3.2...v0.3.3) (2026-11-29)
 
 
