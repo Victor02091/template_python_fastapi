@@ -18,11 +18,11 @@ class Settings(BaseSettings):
     oidc_client_id: str
 
 {%- endif %}
-    db_username: str = "local_user"
-    db_password: str = "local_password"
-    db_host: str = "db"
-    db_port: str = "5432"
-    db_name: str = "local_app"
+    db_username: str
+    db_password: str
+    db_host: str
+    db_port: int = 5432
+    db_name: str
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
