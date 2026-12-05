@@ -165,7 +165,7 @@ Items:
 Build the Docker image:
 
 ```bash
-docker build -t {{ project_name|lower|replace('_', '-')|replace(' ', '-') }} .
+docker build -t {{ project_slug }} .
 ```
 
 Run the container locally:
@@ -175,9 +175,9 @@ Run the container locally:
 docker run -it --rm -p 8000:8000 --env-file .env \
   -e OIDC_AUTHORITY="{% if oidc_provider == 'Local Keycloak' %}http://localhost:9080/realms/my-app{% else %}{{ oidc_authority }}{% endif %}" \
   -e OIDC_CLIENT_ID="{% if oidc_provider == 'Local Keycloak' %}my-react-spa{% else %}{{ oidc_client_id }}{% endif %}" \
-  {{ project_name|lower|replace('_', '-')|replace(' ', '-') }}
+  {{ project_slug }}
 {% else %}
-docker run -it --rm -p 8000:8000 --env-file .env {{ project_name|lower|replace('_', '-')|replace(' ', '-') }}
+docker run -it --rm -p 8000:8000 --env-file .env {{ project_slug }}
 {% endif %}
 ```
 

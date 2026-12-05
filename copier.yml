@@ -15,6 +15,11 @@ project_name:
     Error: Project name cannot contain double quotes or newlines.
     {%- endif -%}
 
+project_slug:
+  type: str
+  default: "{{ project_name | lower | replace('_', '-') | replace(' ', '-') }}"
+  when: false
+
 author_name:
   type: str
   help: Author name
