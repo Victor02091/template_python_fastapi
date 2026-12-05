@@ -5,6 +5,7 @@ from fastapi.responses import PlainTextResponse
 
 from app.api.router import api_router
 from app.core.config import settings
+from app.core.constants import APP_DESCRIPTION, APP_NAME, APP_VERSION
 from app.core.logging import setup_logging
 from app.core.middleware import setup_middlewares
 
@@ -12,13 +13,13 @@ setup_logging(settings.log_level)
 logger = logging.getLogger(__name__)
 
 app = FastAPI(
-    title="{{ project_name }}",
-    description="{{ description }}",
-    version="0.1.0",
+    title=APP_NAME,
+    description=APP_DESCRIPTION,
+    version=APP_VERSION,
 {%- if use_oidc %}
     swagger_ui_init_oauth={
         "clientId": settings.oidc_client_id,
-        "appName": "{{ project_name }}",
+        "appName": APP_NAME,
         "usePkceWithAuthorizationCodeGrant": True,
     },
 {%- endif %}

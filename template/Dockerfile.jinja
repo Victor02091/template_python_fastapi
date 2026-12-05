@@ -18,13 +18,17 @@ WORKDIR /app
 # Copy only uv.lock and pyproject.toml first (layer caching)
 COPY uv.lock pyproject.toml ./
 
-# Install dependencies using uv
-RUN uv sync --frozen --no-dev
+# Install dependencies only
+RUN uv sync --frozen --no-dev --no-install-project
 
 # Copy the rest of the application code
+COPY README.md ./
 COPY app ./app
 COPY alembic.ini ./
 COPY migrations ./migrations
+
+# Install the project itself
+RUN uv sync --frozen --no-dev
 
 # -------------------------
 # Final runtime image
@@ -35,10 +39,10 @@ COPY --from=builder /app /app
 ENV PYTHONUNBUFFERED=1
 
 # Add git commit
-ARG GIT_COMMIT="" 
+ARG GIT_COMMIT=""
 ENV GIT_COMMIT=${GIT_COMMIT}
 
-ENV PATH=/app/.venv/bin:$PATH PYTHONPATH=/app
+ENV PATH=/app/.venv/bin:$PATH
 WORKDIR /app
 
 EXPOSE 8000

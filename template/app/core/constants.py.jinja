@@ -1,0 +1,8 @@
+from importlib.metadata import metadata
+from typing import Final
+
+_PKG_META = metadata("{{ project_slug }}")
+
+APP_NAME: Final[str] = "{{ project_name }}"
+APP_VERSION: Final[str] = _PKG_META["Version"]
+APP_DESCRIPTION: Final[str] = _PKG_META["Summary"] or ""
